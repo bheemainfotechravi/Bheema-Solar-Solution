@@ -4,6 +4,7 @@ import axios from "axios";
 import solar1 from "../assets/images/about/about.jpg";
 import solar2 from "../assets/images/carousel/hero-1.png";
 import solar3 from "../assets/images/carousel/hero-2.jpg";
+import toast from "react-hot-toast";
 import {
   User,
   Mail,
@@ -98,31 +99,35 @@ const HeroCarousel = () => {
   };
 
   const getUser = async(id)=>{
-    const res = await fetch(`https://script.google.com/macros/s/AKfycbz0mO-2pGU_1hfFCaCZMiCyfqZMBcFioSSTyKdRchxMtA5-c1xo7VXSEu0OkbUwrJw0/exec?${1}`,{
+    const res = await fetch(`https://script.google.com/macros/s/AKfycbwKKgS6mhWZ7VRJKmRX8V-_Nc-zIhdw7M8ixZsSp9BT4RzDaYQUbZfSPx-rS-MigoHDbw/exec`,{
       method: "GET",
-      mode: "no-cors",
+    
       headers: { "Content-Type": "application/json" },
       // body: JSON.stringify()
     })
     console.log(res)
   }
 
-  const handleSubmit = async (e) => {
+   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validate()) return;
 
     setLoading(true);
     try {
-      // await api.post("/enquiry", formData);
-      const res = await fetch("https://script.google.com/macros/s/AKfycbyq5xkunNhb3n5Grm7GCly2W3NBd703paUuo8RdN4Xrx-TjSrGXxLRyU8sIDAMepfF3/exec", {
-        method: "POST",
-        mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData)
-      });
-      console.log(res)
-      setServerMessage({ type: "success", text: "Success! Our expert will call you soon." });
+      // Debug: confirm payload
+      // console.log("Submitting payload:", JSON.stringify(formData, null, 2));
 
+      await fetch(
+        "https://script.google.com/macros/s/AKfycbw5kzcRAFh_oshQQthgKnKMg8GFDkY3MJbApYL7YTugeGkLThakcMUD32so3cz1Q7eFNg/exec",
+        {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(formData),
+        }
+      );
+
+    toast.success("Data submitted successfully ✅");
       setFormData({
         name: "",
         email: "",
@@ -131,12 +136,11 @@ const HeroCarousel = () => {
         pin_code: "",
         monthly_electricity_bill: "",
         system_size: "",
-        installation_type: ""
+        installation_type: "",
       });
     } catch (err) {
-      console.log(err)
-      const message = err.response?.data?.message || err.message || "Something went wrong.";
-      setServerMessage({ type: "error", text: message });
+   
+        toast.error("Something went wrong ❌")
     } finally {
       setLoading(false);
     }

@@ -1,0 +1,4 @@
+export const adminData = {
+    "email" : "admin@gmail.com",
+    "password" : "admin@123"
+}
